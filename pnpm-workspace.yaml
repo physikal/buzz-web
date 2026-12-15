@@ -18,6 +18,12 @@ overrides:
   # 5.0.1 / 5.0.2 respectively; pin >=5.0.2 to cover both. Removable once
   # markdown-it resolves linkify-it >=5.0.2 on its own.
   linkify-it: "^5.0.2"
+  # CVE-2026-140097 / GHSA-p4f5-76q4-ffq7: an exposed Vite dev server can be
+  # driven to RCE (CVSS 9.1, CISA KEV). This workspace resolved 8.0.16, which
+  # is below every fixed 8.x release (8.1.7, 8.2.5, 8.3.7). Pin the smallest
+  # fix, 8.1.7, for every copy including vitest's dependency. Removable once
+  # the direct ranges and vitest both resolve a fixed release on their own.
+  vite: "8.1.7"
 patchedDependencies:
   isomorphic-git: patches/isomorphic-git.patch
   virtua@0.49.3: patches/virtua@0.49.3.patch
